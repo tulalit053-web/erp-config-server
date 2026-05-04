@@ -1,0 +1,67 @@
+server:
+  port: 8883
+
+spring:
+  application:
+    name: erp-hrd-service
+
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:erp-postgres}:${DB_PORT:5432}/${DB_NAME:erp_microservices_docker}?currentSchema=schema_hrd
+    username: postgres
+    password: d0d01
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+
+    show-sql: true
+
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+eureka:
+  instance:
+    prefer-ip-address: true
+    hostname: erp-hrd
+
+  client:
+    service-url:
+      defaultZone: http://erp-discovery:8761/eureka/
+
+    register-with-eureka: true
+    fetch-registry: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+
+pesan:
+  selamat-datang: "Halo, Modul HRD berhasil terhubung ke schema_hrd di PostgreSQL!"
+
+
+#server:
+#  port: 8883
+#
+#spring:
+#  datasource:
+#    # Arahkan ke DB erp_microservices dan paksa masuk ke schema_crm
+#    #url: jdbc:postgresql://localhost:5432/erp_microservices?currentSchema=schema_hrd
+#    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5434}/${DB_NAME:erp_microservices_docker}?currentSchema=schema_hrd
+#    username: postgres # Ganti dengan username pgAdmin Anda
+#    password: d0d0l # Ganti dengan password pgAdmin Anda
+#    driver-class-name: org.postgresql.Driver
+#  
+#  jpa:
+#    hibernate:
+#      ddl-auto: update
+#    show-sql: true
+#    properties:
+#      hibernate:
+#        dialect: org.hibernate.dialect.PostgreSQLDialect
+#
+#pesan:
+#  selamat-datang: "Halo, Modul HRD berhasil terhubung ke schema_crm di PostgreSQL!"
